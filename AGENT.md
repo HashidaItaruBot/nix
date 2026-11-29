@@ -81,7 +81,6 @@ nixos-rebuild build --flake .#hades
 │   ├── wivrn.nix                # WiVRn + Monado VR 串流
 │   ├── codegraph.nix            # Codegraph 工具
 │   ├── oh-my-pi.nix             # Oh My Pi 自定义包
-│   ├── pi-acp.nix               # Pi ACP 自定义包
 │   ├── claude-desktop.nix       # Claude Desktop 封装
 │   └── nipaplay/                # NipaPlay 源码构建封装
 ├── home/                        # home-manager 配置

@@ -27,21 +27,12 @@
 
   extraConfigLua = ''
     require("agentic").setup({
-      -- pi coding agent via ACP (the pi-acp adapter bridges pi --mode rpc).
-      -- The model is configured in pi's ~/.pi/agent/settings.json; <leader>ap switches back to opencode-acp.
-      provider = "pi-acp",
+      -- OpenCode CLI via ACP (opencode-go subscription). The model is set in
+      -- ~/.config/opencode/opencode.json or switched from the chat with <localleader>m.
+      provider = "opencode-acp",
       acp_providers = {
-        ["pi-acp"] = {
-          -- resolves to the pi-acp adapter injected via nixvim extraPackages (spawns the system pi)
-          command = "pi-acp",
-          env = {
-            HOME = vim.env.HOME,
-            PATH = vim.env.PATH,
-          },
-        },
-
-        -- kept as a fallback: OpenCode CLI via ACP (opencode-go subscription)
         ["opencode-acp"] = {
+          -- resolves to the opencode injected via nixvim extraPackages
           command = "opencode",
           args = { "acp" },
           env = {

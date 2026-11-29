@@ -75,7 +75,6 @@ sudo nixos-rebuild switch --flake .#hades
 │   ├── waydroid-script.nix      # Waydroid 辅助脚本
 │   ├── codegraph.nix            # Codegraph 工具
 │   ├── oh-my-pi.nix             # Oh My Pi 自定义包
-│   ├── pi-acp.nix               # Pi ACP 自定义包
 │   ├── claude-desktop.nix       # Claude Desktop 封装
 │   └── nipaplay/                # NipaPlay 源码构建封装
 ├── home/                        # home-manager 配置

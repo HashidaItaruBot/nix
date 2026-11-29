@@ -119,7 +119,6 @@ in {
     lm_sensors
     liquidctl # support for USB AIOs, liquid coolers, and fan hubs
     cursor-cli
-    pi-coding-agent
     opencode-v2
     claude-desktop # official Linux beta (packaged from the apt repo, see packages/claude-desktop.nix)
     oh-my-pi

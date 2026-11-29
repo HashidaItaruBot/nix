@@ -7,11 +7,11 @@
     inputs.nixvim.homeModules.nixvim
   ];
 
-  # pi-acp: bridge between ACP (Agent Client Protocol) and `pi --mode rpc`.
-  # agentic.nix resolves the bare command "pi-acp" from PATH (ACP subprocesses inherit that PATH).
-  # The pi binary comes from the system package pi-coding-agent; the adapter only spawns it, no injection needed here.
+  # nixvim instantiates its own nixpkgs, so it cannot see the local packages in packages/default.nix.
+  # Inject the opencode built from the official flake into the nixvim environment;
+  # agentic.nix resolves the bare command "opencode" from PATH (ACP subprocesses inherit that PATH).
   programs.nixvim.extraPackages = [
-    (pkgs.callPackage ../../packages/pi-acp.nix {})
+    inputs.opencode.packages.${pkgs.system}.opencode
   ];
 
   programs.nixvim = {

@@ -18,7 +18,6 @@ in {
     qq
     podman-desktop
     zed-editor
-    pi-coding-agent
     wivrn
     steam
     proton-ge-bin
