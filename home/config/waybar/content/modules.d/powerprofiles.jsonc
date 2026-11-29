@@ -1,0 +1,16 @@
+// Power profiles daemon — ML4W
+{
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "\uf185",
+            "performance": "\uf0e7",
+            "balanced": "\uf24e",
+            "power-saver": "\uf06c"
+        },
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    }
+}

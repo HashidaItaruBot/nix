@@ -1,0 +1,12 @@
+# matugen configuration for the ML4W-style waybar.
+#
+# Run after changing the wallpaper (same mechanism as the rofi launcher):
+#   matugen image <wallpaper> --source-color-index 0 -m dark -c ~/.config/waybar/matugen/config.toml
+#
+# The template is a read-only nix store input; the output lands in the
+# cache directory and style.css imports it when present.
+[config]
+
+[templates.waybar]
+input_path = '~/.config/waybar/matugen/colors.css'
+output_path = '~/.cache/waybar/matugen-colors.css'

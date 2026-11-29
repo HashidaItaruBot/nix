@@ -1,0 +1,22 @@
+// Battery — ML4W
+{
+    "battery": {
+        "interval": 1,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7  {capacity}%",
+        "format-plugged": "\uf1e6  {capacity}%",
+        "format-alt": "{icon}  {time}",
+        "format-full": "\uf0e7  {capacity}%",
+        "format-icons": [
+            "\uf244 ",
+            "\uf243 ",
+            "\uf242 ",
+            "\uf241 ",
+            "\uf240 "
+        ]
+    }
+}

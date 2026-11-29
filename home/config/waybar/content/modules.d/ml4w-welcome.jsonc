@@ -1,0 +1,10 @@
+// ML4W icon — upstream opens the quickshell sidebar / welcome app.
+// Here: left click opens the rofi launcher, right click reloads waybar.
+{
+    "custom/ml4w-welcome": {
+        "on-click": "~/.config/rofi/launcher.sh",
+        "on-click-right": "pkill waybar; waybar &",
+        "format": " ",
+        "tooltip-format": "Left: Open the application launcher\nRight: Reload Waybar"
+    }
+}

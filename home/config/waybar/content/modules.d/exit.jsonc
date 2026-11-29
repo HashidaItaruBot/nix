@@ -1,0 +1,9 @@
+// Power menu — ML4W's custom/exit opens ml4w-powermenu (quickshell)
+// here: this repo's rofi powermenu (same keybind Mod+X in hyprland.lua)
+{
+    "custom/exit": {
+        "format": "\uf011",
+        "on-click": "~/.config/rofi/powermenu.sh",
+        "tooltip-format": "Open Power Menu"
+    }
+}

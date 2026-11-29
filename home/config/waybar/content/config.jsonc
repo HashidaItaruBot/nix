@@ -1,39 +1,76 @@
+// ML4W Waybar — replica of the default theme "ml4w-glass-center"
+// Upstream: https://github.com/mylinuxforwork/dotfiles
+//   dotfiles/.config/waybar/themes/ml4w-glass-center/config
+//   dotfiles/.config/waybar/modules.json
+//
+// Differences from upstream (adapted to this NixOS setup):
+//   * include paths point into this read-only nix store tree
+//   * custom/ml4w-welcome  → opens the rofi launcher (no quickshell sidebar)
+//   * custom/notification   → omitted (no swaync installed)
+//   * custom/updates       → nix instead of pacman
 {
+    // General Settings
     "layer": "top",
     "position": "top",
-    "height": 38,
-    "spacing": 0,
     "margin-top": 8,
-    "margin-left": 12,
-    "margin-right": 12,
+    "margin-bottom": 0,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 0,
 
+    // Load Modules
     "include": [
-        "~/.config/waybar/modules.jsonc"
+        "~/.config/waybar/modules.d/workspaces.jsonc",
+        "~/.config/waybar/modules.d/window.jsonc",
+        "~/.config/waybar/modules.d/appmenu.jsonc",
+        "~/.config/waybar/modules.d/nowplaying.jsonc",
+        "~/.config/waybar/modules.d/cliphist.jsonc",
+        "~/.config/waybar/modules.d/updates.jsonc",
+        "~/.config/waybar/modules.d/settings.jsonc",
+        "~/.config/waybar/modules.d/exit.jsonc",
+        "~/.config/waybar/modules.d/hypridle.jsonc",
+        "~/.config/waybar/modules.d/hyprshade.jsonc",
+        "~/.config/waybar/modules.d/keyboard.jsonc",
+        "~/.config/waybar/modules.d/clock.jsonc",
+        "~/.config/waybar/modules.d/hardware.jsonc",
+        "~/.config/waybar/modules.d/tools.jsonc",
+        "~/.config/waybar/modules.d/tray.jsonc",
+        "~/.config/waybar/modules.d/network.jsonc",
+        "~/.config/waybar/modules.d/battery.jsonc",
+        "~/.config/waybar/modules.d/powerprofiles.jsonc",
+        "~/.config/waybar/modules.d/pulseaudio.jsonc",
+        "~/.config/waybar/modules.d/bluetooth.jsonc",
+        "~/.config/waybar/modules.d/backlight.jsonc",
+        "~/.config/waybar/modules.d/ml4w-welcome.jsonc",
+        "~/.config/waybar/modules.d/empty.jsonc"
     ],
 
-    // ===== LEFT =====
+    // Modules Left
     "modules-left": [
         "custom/appmenu",
-        "hyprland/workspaces"
+        "clock",
+        // "custom/nowplaying",
+        "custom/empty"
     ],
 
-    // ===== CENTER =====
+    // Modules Center
     "modules-center": [
-        "hyprland/window"
+        "hyprland/workspaces",
+        "custom/empty"
     ],
 
-    // ===== RIGHT =====
+    // Modules Right
     "modules-right": [
         "custom/updates",
-        "group/hardware",
         "pulseaudio",
+        // "backlight",
         "bluetooth",
         "network",
         "battery",
+        "group/hardware",
         "group/tools",
         "tray",
-        "custom/notification",
         "custom/exit",
-        "clock"
+        "custom/ml4w-welcome"
     ]
 }

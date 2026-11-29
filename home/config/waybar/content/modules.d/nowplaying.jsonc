@@ -1,0 +1,16 @@
+// Now Playing — scrolling media info, ML4W's ml4w-now-playing script
+// (kept disabled in the bar layout by default, enable in config.jsonc)
+{
+    "custom/nowplaying": {
+        "exec": "~/.config/waybar/scripts/nowplaying.sh",
+        "format": "\uf001  {text}",
+        "return-type": "json",
+        "interval": 1,
+        "escape": true,
+        "hide-empty-text": false,
+        "on-click": "playerctl play-pause",
+        "on-click-right": "playerctl next",
+        "on-click-middle": "playerctl previous",
+        "tooltip-format": "Left: Play/Pause\nRight: Next\nMiddle: Previous"
+    }
+}

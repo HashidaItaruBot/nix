@@ -1,0 +1,12 @@
+// Hyprsunset (night light) toggle — ML4W's custom/hyprshade
+// Kept for parity; not in the default ml4w-glass-center bar
+{
+    "custom/hyprshade": {
+        "format": "\uf186",
+        "tooltip-format": "Toggle Screen Shader",
+        "on-click": "sleep 0.5; ~/.config/waybar/scripts/toggle-hyprsunset.sh",
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    }
+}
+

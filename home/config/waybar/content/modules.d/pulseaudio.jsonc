@@ -1,0 +1,28 @@
+// Pulseaudio — ML4W (pavucontrol not installed; swayosd + wpctl used instead)
+{
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "{volume}% {icon}\uf294 {format_source}",
+        "format-bluetooth-muted": "\uf131 {icon}\uf294 {format_source}",
+        "format-muted": "\uf131 {format_source}",
+        "format-source": "{volume}% \uf130",
+        "format-source-muted": "\uf131",
+        "format-icons": {
+            "headphone": "\uf025 ",
+            "hands-free": "\uf095 ",
+            "headset": "\uf095 ",
+            "phone": "\uf095 ",
+            "portable": "\uf095 ",
+            "car": "\uf1b9 ",
+            "default": [
+                "\uf026",
+                "\uf028",
+                "\uf028"
+            ]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "swayosd-client --output-volume mute-toggle",
+        "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"
+    }
+}

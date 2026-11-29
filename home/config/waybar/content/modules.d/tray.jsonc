@@ -1,0 +1,7 @@
+// System tray — ML4W
+{
+    "tray": {
+        "icon-size": 21,
+        "spacing": 10
+    }
+}

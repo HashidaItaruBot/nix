@@ -1,0 +1,10 @@
+// App launcher (rofi) — ML4W's "Apps" label kept
+// upstream: custom/appmenu → ml4w-launcher; here → this repo's rofi launcher
+{
+    "custom/appmenu": {
+        "format": "Apps",
+        "on-click": "~/.config/rofi/launcher.sh",
+        "on-click-right": "kitty -e keybindings", // fallback: terminal (ML4W opens the keybinding help)
+        "tooltip-format": "Left: Open the application launcher\nRight: Open a terminal"
+    }
+}

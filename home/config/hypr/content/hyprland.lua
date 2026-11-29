@@ -426,6 +426,15 @@ hl.window_rule({
 	opacity = "0.85",
 })
 
+-- ML4W-style glass waybar: blur what shows through the transparent pills
+hl.layer_rule({
+	name = "waybar-blur",
+	match = { namespace = "^waybar$" },
+
+	blur = true,
+	ignore_alpha = 0.2,
+})
+
 -- Hyprland-run windowrule
 hl.window_rule({
 	name = "move-hyprland-run",

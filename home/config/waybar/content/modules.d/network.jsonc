@@ -1,0 +1,16 @@
+// Network — ML4W (nm-applet/manager opens replaced with nmtui in a terminal)
+{
+    "network": {
+        "format": "{ifname}",
+        "format-wifi": "\uf1eb {signalStrength}%",
+        "format-ethernet": "\ue286  {ifname}",
+        "format-disconnected": "Disconnected \u26a0",
+        "tooltip-format": "\ue286 {ifname} via {gwaddri}",
+        "tooltip-format-wifi": "\uf1eb  {ifname} @ {essid}\nIP: {ipaddr}\nStrength: {signalStrength}%\nFreq: {frequency}MHz\nUp: {bandwidthUpBits} Down: {bandwidthDownBits}",
+        "tooltip-format-ethernet": "\ue286 {ifname}\nIP: {ipaddr}\n up: {bandwidthUpBits} down: {bandwidthDownBits}",
+        "tooltip-format-disconnected": "Disconnected",
+        "max-length": 50,
+        "on-click": "kitty -e nmtui",
+        "on-click-right": "nmcli radio wifi toggle"
+    }
+}

@@ -1,0 +1,48 @@
+// Hardware group — ML4W group/hardware collapsible drawer
+{
+    "custom/system": {
+        "format": "\uf108",
+        "tooltip": false,
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    },
+
+    "cpu": {
+        "format": "/ C {usage}% ",
+        "on-click": "kitty -e htop",
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    },
+
+    "memory": {
+        "format": "/ M {}% ",
+        "on-click": "kitty -e htop",
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    },
+
+    "disk": {
+        "interval": 30,
+        "format": "D {percentage_used}% ",
+        "path": "/",
+        "on-click": "kitty -e htop",
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    },
+
+    "group/hardware": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "not-memory",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/system",
+            "disk",
+            "cpu",
+            "memory",
+            "hyprland/language"
+        ]
+    }
+}

@@ -1,0 +1,33 @@
+// Wallpaper / waybar theme / settings modules (ML4W group/settings drawer)
+// Not in the default ml4w-glass-center bar; kept for parity with modules.json
+{
+    "custom/wallpaper": {
+        "format": "\uf03e",
+        "on-click": "bash -c waypaper &",
+        "on-click-right": "swaybg -m fill -i $(find ~/Pictures -type f \\( -iname '*.jpg' -o -iname '*.png' \\) | shuf -n1) &",
+        "tooltip-format": "Left: Select a wallpaper\nRight: Random wallpaper"
+    },
+
+    "custom/waybarthemes": {
+        "format": "\uf141",
+        "tooltip-format": "Select a waybar theme"
+    },
+
+    "custom/settings": {
+        "format": "\uf013",
+        "on-click": "kitty -e $EDITOR ~/Documents/nix",
+        "tooltip-format": "Edit this NixOS configuration"
+    },
+
+    "custom/keybindings": {
+        "format": "\uf11c",
+        "on-click": "kitty -e keybindings",
+        "tooltip": false
+    },
+
+    "custom/calculator": {
+        "format": "\uf1ec",
+        "on-click": "kitty -e qalc",
+        "tooltip-format": "Open calculator"
+    }
+}

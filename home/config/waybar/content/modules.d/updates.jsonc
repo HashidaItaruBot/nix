@@ -1,0 +1,15 @@
+// Updates — ML4W's custom/updates, pacman replaced by nix
+// green < 25 packages pending, yellow < 100, red >= 100 (ML4W thresholds)
+{
+    "custom/updates": {
+        "format": "\uf1b2  {}",
+        "escape": true,
+        "return-type": "json",
+        "exec": "~/.config/waybar/scripts/check-updates.sh",
+        "interval": 1800,
+        "signal": 1,
+        "hide-empty-text": true,
+        "on-click": "kitty -e nh os switch",
+        "on-click-right": "kitty -e nixos-rebuild dry-build"
+    }
+}

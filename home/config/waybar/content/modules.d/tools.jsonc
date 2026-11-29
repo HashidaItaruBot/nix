@@ -1,0 +1,25 @@
+// Tools group — ML4W group/tools collapsible drawer
+{
+    "custom/tools": {
+        "format": "\uf0ad",
+        "tooltip-format": "Tools",
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    },
+
+    "group/tools": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "not-memory",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/tools",
+            "custom/cliphist",
+            "custom/hypridle",
+            "custom/hyprshade",
+            "power-profiles-daemon"
+        ]
+    }
+}

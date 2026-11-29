@@ -1,0 +1,20 @@
+// Keyboard state — ML4W's keyboard-state + hyprland/language
+{
+    "keyboard-state": {
+        "numlock": true,
+        "capslock": true,
+        "format": "{name} {icon}",
+        "format-icons": {
+            "locked": "\uf023",
+            "unlocked": "\uf09c"
+        },
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    },
+
+    "hyprland/language": {
+        "format": "/ K {short}",
+        "on-scroll-up": "true",
+        "on-scroll-down": "true"
+    }
+}

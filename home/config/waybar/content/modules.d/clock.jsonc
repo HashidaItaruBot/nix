@@ -1,0 +1,9 @@
+// Clock — ML4W format (right side in glass-center is placed left here per upstream layout)
+{
+    "clock": {
+        "format": "{:%H:%M %a}",
+        "on-click": "kitty -e calcurse", // ML4W opens the quickshell calendar; terminal fallback
+        "timezone": "",
+        "tooltip": false
+    }
+}
