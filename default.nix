@@ -39,6 +39,20 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
+      extraConfig.pipewire."99-no-x11-bell" = {
+        # libpipewire-module-x11-bell touches the X display from PipeWire; when the
+        # X server goes away (e.g. Hyprland session exit) it crashes PipeWire with a
+        # SIGSEGV, which then kicks off a recursive drkonqi-coredump-launcher storm
+        # while no display server is up yet. X11 is not used here (Wayland only).
+        #
+        # The section key must be the flat "context.properties" (PipeWire's own
+        # relaxed-JSON notation). With a nested { context.properties = ...; } the
+        # pretty-printed file is loaded but the section is never matched (verified
+        # on PipeWire 1.6.6), so the module would still be loaded.
+        "context.properties" = {
+          "module.x11.bell" = false;
+        };
+      };
     };
     blueman.enable = true;
   };
