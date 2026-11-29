@@ -2,7 +2,6 @@
   self,
   lib,
   pkgs,
-  config,
   ...
 }: {
   imports = [
@@ -56,36 +55,6 @@
       };
     };
     blueman.enable = true;
-  };
-
-  # DrKonqi's coredump launcher is a Qt GUI app. It is socket-activated by the
-  # system-wide drkonqi-coredump-processor for every core dump, including ones
-  # produced while no compositor is running (e.g. in the gap between a Hyprland
-  # exit and the Plasma login). With no display server, Qt cannot load a QPA
-  # plugin and qFatal()s -> abort -> core dump -> another launcher -> ... (~25
-  # core dumps per session switch). Any Wayland-native app that dies with its
-  # compositor can start this storm, so disabling individual triggers (see the
-  # x11-bell fix above) only helps for that one trigger.
-  #
-  # Only launch DrKonqi when a Wayland socket actually exists. Skipped starts are
-  # silent and do not leave a failed unit behind; crashes from the gap are not
-  # lost either: drkonqi-coredump-pickup.service replays them once Plasma is up.
-  #
-  # NB: the path must be a literal absolute path. ConditionPathExistsGlob= does
-  # not expand specifiers (%t/%U/%u) and systemd refuses to start the unit if the
-  # path is not absolute, so a specifier there would break DrKonqi entirely.
-  #
-  # NB: overrideStrategy must be the explicit "asDropin". The default
-  # "asDropinIfExists" only looks for a same-named unit in /etc/systemd/user,
-  # but the upstream unit lives in /run/current-system/sw/share/systemd/user
-  # (via systemd.packages), so auto-detection would not find it and emit a
-  # *complete* unit that shadows the upstream one (losing ExecStart etc.).
-  systemd.user.units."drkonqi-coredump-launcher@.service" = {
-    overrideStrategy = "asDropin";
-    text = lib.mkIf config.services.desktopManager.plasma6.enable ''
-      [Unit]
-      ConditionPathExistsGlob=/run/user/${toString config.users.users.zhaochanglong.uid}/wayland-*
-    '';
   };
 
   # Enable PipeWire
@@ -151,7 +120,6 @@
   # Define a user account.
   users.users.zhaochanglong = {
     isNormalUser = true;
-    uid = 1000; # pinned so it can be referenced at eval time (e.g. in unit conditions); matches the UID already allocated
     shell = pkgs.zsh;
     extraGroups = [
       "wheel"
