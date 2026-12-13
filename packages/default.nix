@@ -123,6 +123,7 @@ in {
     cursor-cli
     opencode-v2
     claude-desktop # official Linux beta (packaged from the apt repo, see packages/claude-desktop.nix)
+    chatgpt # official ChatGPT desktop app; Codex GUI, from nixpkgs-unstable via overlay (absent from 26.05)
     oh-my-pi
     sashiko
     opencodereview
